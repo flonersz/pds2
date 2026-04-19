@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDS2 — Respostas da Revisão</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --paper: #faf8f3;
+  --ink: #1a1208;
+  --ink-dim: #5a5040;
+  --ink-faint: #9a8e7a;
+  --rule: #d8cebb;
+  --accent: #b84c00;
+  --accent2: #1a5c3a;
+  --accent3: #1e3a6e;
+  --hl: #fff3c4;
+  --hl2: #d4edda;
+  --hl3: #cfe2ff;
+  --code-bg: #1a1208;
+  --code-fg: #e8dcc8;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Lora', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ─── SIDEBAR NAV ─── */
+#nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 220px;
+  height: 100vh;
+  background: var(--ink);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  z-index: 100;
+}
+
+#nav::-webkit-scrollbar { width: 4px; }
+#nav::-webkit-scrollbar-track { background: transparent; }
+#nav::-webkit-scrollbar-thumb { background: #3a3028; }
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  padding: 0 1.2rem 1rem;
+  border-bottom: 1px solid #2a2018;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.nav-section {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #5a5040;
+  padding: 0.8rem 1.2rem 0.3rem;
+}
+
+#nav a {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: #9a8e7a;
+  text-decoration: none;
+  padding: 0.3rem 1.2rem;
+  line-height: 1.4;
+  transition: color 0.15s, background 0.15s;
+  border-left: 2px solid transparent;
+}
+
+#nav a:hover {
+  color: #f5f2eb;
+  background: rgba(255,255,255,0.05);
+  border-left-color: var(--accent);
+}
+
+/* ─── MAIN CONTENT ─── */
+main {
+  margin-left: 220px;
+  max-width: 760px;
+  padding: 4rem 3rem 8rem;
+}
+
+@media(max-width:900px){
+  #nav { display: none; }
+  main { margin-left: 0; padding: 2rem 1.5rem 6rem; }
+}
+
+/* ─── HEADER ─── */
+.page-header {
+  border-bottom: 3px double var(--rule);
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
+}
+
+.page-header .kicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.page-header .sub {
+  color: var(--ink-dim);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* ─── SECTION TITLES ─── */
+.sec-title {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+}
+
+.sec-title.s2 { background: var(--accent2); }
+.sec-title.s3 { background: var(--accent3); }
+.sec-title.s4 { background: var(--accent); }
+
+/* ─── QUESTION + ANSWER ─── */
+.qa {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.2rem;
+}
+
+.qa-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--ink-faint);
+  min-width: 2rem;
+  padding-top: 0.15rem;
+  user-select: none;
+}
+
+.qa-body {}
+
+.qa-q {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.qa-a {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.qa-a p { margin-bottom: 0.5rem; }
+.qa-a p:last-child { margin-bottom: 0; }
+
+.qa-a ul, .qa-a ol {
+  padding-left: 1.3rem;
+  margin: 0.3rem 0;
+}
+
+.qa-a li { margin-bottom: 0.2rem; }
+
+/* ─── INLINE CODE ─── */
+code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  background: rgba(0,0,0,0.07);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+/* ─── CODE BLOCK ─── */
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+
+pre .kw  { color: #f4a261; }
+pre .ty  { color: #90e0a0; }
+pre .cm  { color: #5a5040; font-style: italic; }
+pre .str { color: #ffd166; }
+
+
+.qa-q.important {
+  background: #b7f7c2;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.qa.important-row {
+  background: rgba(183, 247, 194, 0.08);
+}
+
+/* ─── HIGHLIGHTS / CALLOUTS ─── */
+.hl  { background: var(--hl);  padding: 0.1rem 0.3rem; border-radius: 3px; }
+.hl2 { background: var(--hl2); padding: 0.1rem 0.3rem; border-radius: 3px; }
+.hl3 { background: var(--hl3); padding: 0.1rem 0.3rem; border-radius: 3px; }
+
+.note {
+  background: var(--hl);
+  border-left: 3px solid var(--accent);
+  padding: 0.6rem 0.9rem;
+  margin: 0.7rem 0;
+  font-size: 0.85rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.note-g {
+  background: var(--hl2);
+  border-left: 3px solid var(--accent2);
+  padding: 0.6rem 0.9rem;
+  margin: 0.7rem 0;
+  font-size: 0.85rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.note-b {
+  background: var(--hl3);
+  border-left: 3px solid var(--accent3);
+  padding: 0.6rem 0.9rem;
+  margin: 0.7rem 0;
+  font-size: 0.85rem;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ─── MINI TABLE ─── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0.7rem 0;
+  font-family: var(--mono);
+}
+
+th {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+td {
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-dim);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+
+/* ─── DIAGRAM ─── */
+.diag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: #f0ece0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  margin: 0.7rem 0;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 4rem;
+}
+
+/* ─── PROGRESS ─── */
+#progress {
+  position: fixed;
+  top: 0; left: 220px; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 200;
+  transition: transform 0.1s;
+}
+
+@media(max-width:900px){ #progress { left: 0; } }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <span class="nav-logo">PDS2 · REVISÃO P1</span>
+
+  <div class="nav-section">1. Fundamentos</div>
+  <a href="#q1">Espaços de memória</a>
+  <a href="#q3">Stack: aloc/desaloc</a>
+  <a href="#q4">Heap: aloc/desaloc</a>
+  <a href="#q5">O que são ponteiros</a>
+  <a href="#q6">Ponteiro não inicializado</a>
+  <a href="#q7">Boa prática de init</a>
+  <a href="#q8">Operadores de ponteiro</a>
+  <a href="#q9">Passagem de parâmetros</a>
+  <a href="#q10">TADs</a>
+  <a href="#q12">TAD em C++</a>
+  <a href="#q13">Modularização</a>
+  <a href="#q15">Listas encadeadas</a>
+
+  <div class="nav-section">2. Boas Práticas</div>
+  <a href="#q16">O que são</a>
+  <a href="#q18">Git</a>
+  <a href="#q19">Git comandos</a>
+  <a href="#q20">Prog. Modular</a>
+  <a href="#q21">Lib vs Framework</a>
+  <a href="#q22">Coesão</a>
+  <a href="#q23">Acoplamento</a>
+  <a href="#q25">Namespaces</a>
+  <a href="#q27">Makefile</a>
+  <a href="#q30">User Story / CRC</a>
+
+  <div class="nav-section">3. POO</div>
+  <a href="#q32">Estru. vs OO</a>
+  <a href="#q33">4 Pilares</a>
+  <a href="#q34">Classes e Objetos</a>
+  <a href="#q35">SRP</a>
+  <a href="#q37">Membros estáticos</a>
+  <a href="#q38">Sobrecarga</a>
+  <a href="#q39">Construtores/Destrutores</a>
+  <a href="#q42">Modificadores de acesso</a>
+  <a href="#q44">Herança</a>
+  <a href="#q48">Sobrescrita / virtual</a>
+  <a href="#q50">Classe Abstrata / Interface</a>
+  <a href="#q53">OCP / DIP</a>
+  <a href="#q55">Composição</a>
+  <a href="#q56">Herança múltipla</a>
+
+  <div class="nav-section">4. Corretude</div>
+  <a href="#q58">Tipos de erro</a>
+  <a href="#q60">Depuração</a>
+  <a href="#q62">GDB</a>
+  <a href="#q63">Valgrind</a>
+</nav>
+
+<main>
+
+<header class="page-header">
+  <div class="kicker">PDS2 · UFMG · Prova 1</div>
+  <h1>Roteiro de Revisão<br>— Respondido</h1>
+  <p class="sub">Cada tópico do roteiro respondido diretamente, em ordem. Use a barra lateral para navegar.</p>
+</header>
+
+<!-- ══════════ SEÇÃO 1 ══════════ -->
+<div class="sec-title">Seção 1 — Fundamentos</div>
+
+<div class="qa" id="q1">
+  <div class="qa-num">01</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais espaços de memória podem ser usados para alocar as variáveis do programa?</div>
+    <div class="qa-a">
+      <p>Quatro regiões principais: <span class="hl"><strong>Stack (Pilha)</strong></span>, <span class="hl"><strong>Heap (Montão)</strong></span>, <span class="hl"><strong>Segmento de Dados (BSS/Data)</strong></span> e <span class="hl"><strong>Segmento de Texto (Code)</strong></span>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q2">
+  <div class="qa-num">02</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais as principais características de cada um desses espaços?</div>
+    <div class="qa-a">
+      <table>
+        <tr><th>Região</th><th>Características</th></tr>
+        <tr><td>Stack</td><td>Alocação automática (entra/sai da função), tamanho fixo em compilação, LIFO, muito rápida, tamanho limitado (~MB)</td></tr>
+        <tr><td>Heap</td><td>Alocação manual (<code>new</code>/<code>delete</code>), tamanho definido em runtime, flexível, mais lenta, pode fragmentar</td></tr>
+        <tr><td>BSS/Data</td><td>Variáveis globais e estáticas, existe durante toda a execução do programa</td></tr>
+        <tr><td>Text</td><td>Código executável compilado, somente leitura</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q3">
+  <div class="qa-num">03</div>
+  <div class="qa-body">
+    <div class="qa-q">Como podemos alocar/desalocar variáveis na Pilha (Stack)?</div>
+    <div class="qa-a">
+      <p>Basta declarar variáveis locais dentro de uma função. A alocação ocorre automaticamente ao entrar no bloco e a desalocação ao sair — sem intervenção do programador.</p>
+<pre><span class="kw">void</span> exemplo() {
+    <span class="ty">int</span> x = 10;      <span class="cm">// alocado na stack</span>
+    <span class="ty">double</span> y = 3.14; <span class="cm">// alocado na stack</span>
+} <span class="cm">// x e y desalocados automaticamente aqui</span></pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q4">
+  <div class="qa-num">04</div>
+  <div class="qa-body">
+    <div class="qa-q important">Como podemos alocar/desalocar variáveis no Heap?</div>
+    <div class="qa-a">
+      <p>Usando os operadores <code>new</code> (alocar) e <code>delete</code> (desalocar). Para arrays, usa-se <code>new[]</code> e <code>delete[]</code>.</p>
+<pre><span class="ty">int</span>* p = <span class="kw">new</span> <span class="ty">int</span>(42);   <span class="cm">// aloca inteiro no heap</span>
+<span class="ty">int</span>* v = <span class="kw">new</span> <span class="ty">int</span>[10];   <span class="cm">// aloca array de 10 ints</span>
+
+<span class="kw">delete</span> p;               <span class="cm">// libera o inteiro</span>
+<span class="kw">delete</span>[] v;             <span class="cm">// libera o array</span>
+p = <span class="kw">nullptr</span>;           <span class="cm">// boa prática: evita dangling pointer</span></pre>
+      <div class="note">Esquecer o <code>delete</code> causa <strong>memory leak</strong>: memória ocupada para sempre até o programa encerrar.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q5">
+  <div class="qa-num">05</div>
+  <div class="qa-body">
+    <div class="qa-q important">O que são e para que servem ponteiros?</div>
+    <div class="qa-a">
+      <p>Um ponteiro é uma variável que armazena um <strong>endereço de memória</strong>. Serve para: acessar e modificar variáveis indiretamente, trabalhar com alocação dinâmica (heap), passar grandes estruturas sem copiar, implementar estruturas de dados dinâmicas (listas, árvores) e permitir polimorfismo.</p>
+<pre><span class="ty">int</span> x = 42;
+<span class="ty">int</span>* p = &amp;x;  <span class="cm">// p armazena o endereço de x</span>
+*p = 100;      <span class="cm">// modifica x via ponteiro → x agora vale 100</span></pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q6">
+  <div class="qa-num">06</div>
+  <div class="qa-body">
+    <div class="qa-q">Um ponteiro não inicializado possui qual valor por padrão?</div>
+    <div class="qa-a">
+      <p><strong>Valor indeterminado (lixo de memória)</strong> — aponta para um endereço aleatório. Usar um ponteiro não inicializado é <em>undefined behavior</em>: pode causar crash, corrupção silenciosa de dados ou comportamento imprevisível.</p>
+<pre><span class="ty">int</span>* p;   <span class="cm">// valor: lixo (ex: 0x7f3abc12)</span>
+*p = 5;   <span class="cm">// PERIGO: undefined behavior, provavelmente segfault</span></pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q7">
+  <div class="qa-num">07</div>
+  <div class="qa-body">
+    <div class="qa-q">Qual uma boa prática de inicialização de ponteiros?</div>
+    <div class="qa-a">
+      <p>Sempre inicializar com <code>nullptr</code> (C++11+) ao declarar sem endereço conhecido. Antes de desreferenciar, verificar se não é nulo.</p>
+<pre><span class="ty">int</span>* p = <span class="kw">nullptr</span>;        <span class="cm">// seguro: aponta para "lugar nenhum"</span>
+<span class="kw">if</span> (p != <span class="kw">nullptr</span>) {
+    *p = 5;               <span class="cm">// só usa se não for nulo</span>
+}</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q8">
+  <div class="qa-num">08</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quando trabalhamos com ponteiros usamos dois operadores específicos, quais são?</div>
+    <div class="qa-a">
+      <ul>
+        <li><code>&amp;</code> — <strong>Operador de endereço</strong>: obtém o endereço de uma variável. Ex: <code>&amp;x</code> retorna onde <code>x</code> está na memória.</li>
+        <li><code>*</code> — <strong>Operador de derreferência</strong>: acessa o valor no endereço apontado. Ex: <code>*p</code> lê ou escreve o valor onde <code>p</code> aponta.</li>
+      </ul>
+      <div class="note-b">Na <em>declaração</em>, o <code>*</code> indica que a variável é ponteiro (<code>int* p</code>). No uso, ele derreferencia (<code>*p = 5</code>). Contextos diferentes!</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q9">
+  <div class="qa-num">09</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais as diferentes formas de passagem de parâmetros?</div>
+    <div class="qa-a">
+      <table>
+        <tr><th>Forma</th><th>Sintaxe</th><th>Cria cópia?</th><th>Modifica original?</th></tr>
+        <tr><td>Por valor</td><td><code>f(int x)</code></td><td>Sim</td><td>Não</td></tr>
+        <tr><td>Por ponteiro</td><td><code>f(int* x)</code></td><td>Cópia do ptr</td><td>Sim (via <code>*x</code>)</td></tr>
+        <tr><td>Por referência</td><td><code>f(int&amp; x)</code></td><td>Não</td><td>Sim (diretamente)</td></tr>
+        <tr><td>Por ref. const</td><td><code>f(const T&amp; x)</code></td><td>Não</td><td>Não (leitura)</td></tr>
+      </table>
+      <p>Referência const é o padrão para passar objetos grandes sem copiar e sem risco de modificação acidental.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q10">
+  <div class="qa-num">10</div>
+  <div class="qa-body">
+    <div class="qa-q">O que são e para que servem os Tipos Abstratos de Dados (TADs)?</div>
+    <div class="qa-a">
+      <p>Um TAD é uma <strong>especificação matemática</strong> de um tipo de dado: define <em>o que ele representa</em> e <em>quais operações são permitidas</em>, sem especificar como é implementado internamente. Serve para criar abstração: quem usa o TAD não precisa saber os detalhes internos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q11">
+  <div class="qa-num">11</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais elementos compõem um TAD?</div>
+    <div class="qa-a">
+      <ul>
+        <li><strong>Conjunto de valores</strong> — os dados que podem ser representados</li>
+        <li><strong>Conjunto de operações</strong> — as ações permitidas sobre esses dados</li>
+      </ul>
+      <p>Exemplo: TAD Pilha → valores: sequência de elementos; operações: <code>push</code>, <code>pop</code>, <code>top</code>, <code>empty</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q12">
+  <div class="qa-num">12</div>
+  <div class="qa-body">
+    <div class="qa-q important">Como podemos definir um TAD em C++?</div>
+    <div class="qa-a">
+      <p>Usando uma <code>class</code> (ou <code>struct</code>), com membros privados para o estado interno e métodos públicos para as operações. A separação entre header (<code>.h</code>) e implementação (<code>.cpp</code>) reforça a abstração.</p>
+<pre><span class="cm">// pilha.h</span>
+<span class="kw">class</span> <span class="ty">Pilha</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> push(<span class="ty">int</span> v);
+    <span class="ty">int</span>  pop();
+    <span class="ty">bool</span> vazia() <span class="kw">const</span>;
+<span class="kw">private</span>:
+    <span class="ty">int</span> dados[100];
+    <span class="ty">int</span> topo = -1;
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q13">
+  <div class="qa-num">13</div>
+  <div class="qa-body">
+    <div class="qa-q">A modularização é um conceito importante associado aos TADs — para que serve e o que ganhamos?</div>
+    <div class="qa-a">
+      <p>Modularização é dividir o código em unidades independentes com responsabilidades claras. Ganhos: <strong>reutilização</strong> (usa o módulo em outros projetos), <strong>manutenção</strong> (muda a implementação sem afetar quem usa), <strong>legibilidade</strong>, <strong>trabalho em equipe</strong> (diferentes pessoas trabalham em módulos diferentes), e <strong>testabilidade</strong> (testa cada módulo isoladamente).</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q14">
+  <div class="qa-num">14</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, como vamos fazer essa modularização do TAD?</div>
+    <div class="qa-a">
+      <p>Separando em dois arquivos:</p>
+      <ul>
+        <li><code>modulo.h</code> — declaração da classe (interface pública): o que o TAD <em>oferece</em></li>
+        <li><code>modulo.cpp</code> — definição dos métodos (implementação): como o TAD <em>funciona</em></li>
+      </ul>
+      <p>Quem usa o TAD inclui apenas o <code>.h</code> e linka o <code>.o</code> gerado do <code>.cpp</code>. A implementação fica oculta.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q15a">
+  <div class="qa-num">15</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais exemplos de TADs bem conhecidos que vimos?</div>
+    <div class="qa-a">
+      <p>Lista (List), Pilha (Stack), Fila (Queue), Fila de Prioridade (Priority Queue), Conjunto (Set), Mapa (Map/Dictionary), Árvore (Tree), Grafo (Graph).</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q15">
+  <div class="qa-num">16</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais as principais características de Listas Encadeadas?</div>
+    <div class="qa-a">
+      <p>Cada elemento (nó) armazena o dado e um ponteiro para o próximo nó. Os elementos <strong>não são contíguos na memória</strong>.</p>
+      <div class="diag">[ dado | *prox ] → [ dado | *prox ] → [ dado | null ]
+  nó 1 (head)       nó 2              nó 3 (tail)</div>
+      <ul>
+        <li>Tamanho <strong>dinâmico</strong> — cresce/diminui em runtime sem realocação</li>
+        <li>Inserção/remoção no início em <strong>O(1)</strong></li>
+        <li>Acesso por índice em <strong>O(n)</strong> — precisa percorrer do início</li>
+        <li>Sem desperdício de memória reservada (ao contrário do array)</li>
+        <li>Overhead: cada nó gasta memória extra para o ponteiro</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SEÇÃO 2 ══════════ -->
+<div class="sec-title s2">Seção 2 — Boas Práticas</div>
+
+<div class="qa" id="q16">
+  <div class="qa-num">17</div>
+  <div class="qa-body">
+    <div class="qa-q">O que são boas práticas de programação?</div>
+    <div class="qa-a">
+      <p>São convenções, técnicas e hábitos que tornam o código mais <strong>legível, manutenível, confiável e colaborativo</strong>. Não são regras absolutas, mas padrões consolidados pela experiência da comunidade de desenvolvimento.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q17">
+  <div class="qa-num">18</div>
+  <div class="qa-body">
+    <div class="qa-q">Mencione alguns aspectos básicos que podem ser abordados em boas práticas.</div>
+    <div class="qa-a">
+      <ul>
+        <li>Nomes de variáveis, funções e classes descritivos e consistentes</li>
+        <li>Funções pequenas com uma única responsabilidade</li>
+        <li>Evitar duplicação de código (princípio DRY)</li>
+        <li>Comentários que explicam o <em>porquê</em>, não o <em>o quê</em></li>
+        <li>Indentação e formatação consistente</li>
+        <li>Tratar erros adequadamente</li>
+        <li>Usar controle de versão</li>
+        <li>Escrever testes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q18">
+  <div class="qa-num">19</div>
+  <div class="qa-body">
+    <div class="qa-q">Para que serve um sistema de controle de versão? Quais os benefícios?</div>
+    <div class="qa-a">
+      <p>Registra o <strong>histórico completo de modificações</strong> do código ao longo do tempo. Benefícios: reverter para versões anteriores, trabalhar em paralelo via branches, identificar quando e por quem um bug foi introduzido (<code>git blame</code>), colaboração sem sobrescrever trabalho alheio, e backup distribuído do projeto.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q19">
+  <div class="qa-num">20</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais os principais comandos do sistema Git?</div>
+    <div class="qa-a">
+      <table>
+        <tr><th>Comando</th><th>Função</th></tr>
+        <tr><td><code>git init</code></td><td>Inicializa repositório na pasta atual</td></tr>
+        <tr><td><code>git clone &lt;url&gt;</code></td><td>Clona repositório remoto</td></tr>
+        <tr><td><code>git add &lt;arquivo&gt;</code></td><td>Adiciona ao staging area</td></tr>
+        <tr><td><code>git commit -m "msg"</code></td><td>Grava snapshot com mensagem</td></tr>
+        <tr><td><code>git push</code></td><td>Envia commits ao remoto</td></tr>
+        <tr><td><code>git pull</code></td><td>Baixa e mescla commits do remoto</td></tr>
+        <tr><td><code>git status</code></td><td>Mostra estado dos arquivos</td></tr>
+        <tr><td><code>git log</code></td><td>Histórico de commits</td></tr>
+        <tr><td><code>git branch &lt;nome&gt;</code></td><td>Cria branch</td></tr>
+        <tr><td><code>git checkout &lt;branch&gt;</code></td><td>Muda de branch</td></tr>
+        <tr><td><code>git merge &lt;branch&gt;</code></td><td>Mescla branch na atual</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q20">
+  <div class="qa-num">21</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais os princípios básicos da Programação Modular?</div>
+    <div class="qa-a">
+      <ul>
+        <li><strong>Decomposição</strong>: dividir o problema em partes menores e independentes</li>
+        <li><strong>Interface bem definida</strong>: módulos se comunicam por contratos claros</li>
+        <li><strong>Ocultamento de informação</strong>: detalhes internos ficam escondidos</li>
+        <li><strong>Alta coesão</strong>: cada módulo faz uma coisa bem</li>
+        <li><strong>Baixo acoplamento</strong>: módulos dependem minimamente uns dos outros</li>
+        <li><strong>Reutilização</strong>: módulos devem poder ser usados em diferentes contextos</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q21">
+  <div class="qa-num">22</div>
+  <div class="qa-body">
+    <div class="qa-q">De maneira geral, qual a diferença entre uma Biblioteca e um Framework?</div>
+    <div class="qa-a">
+      <p><strong>Biblioteca</strong>: você chama o código dela. Você controla o fluxo do programa e usa as ferramentas quando quiser. Ex: STL, OpenCV.</p>
+      <p><strong>Framework</strong>: ele chama o seu código (<em>Inversion of Control</em>). Você preenche os "buracos" que o framework define. Ex: Qt, Django, React.</p>
+      <div class="note-g">Analogia: biblioteca = caixa de ferramentas (você escolhe quando usar). Framework = linha de montagem (ela define o ritmo, você só faz sua parte).</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q22">
+  <div class="qa-num">23</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais classes faz sentido serem agrupadas em um mesmo módulo?</div>
+    <div class="qa-a">
+      <p>Classes com <strong>alta coesão</strong>: que tratam do mesmo domínio, manipulam os mesmos dados, ou colaboram estreitamente para realizar uma responsabilidade em comum. Ex: <code>Pedido</code>, <code>ItemPedido</code> e <code>StatusPedido</code> podem estar no mesmo módulo "Pedido".</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q23">
+  <div class="qa-num">24</div>
+  <div class="qa-body">
+    <div class="qa-q important">A Coesão está associada a (mede) qual propriedade do sistema?</div>
+    <div class="qa-a">
+      <p>Mede o <strong>grau de relacionamento entre os elementos de um mesmo módulo</strong>. Alta coesão significa que tudo dentro do módulo serve a um propósito único e claro — o módulo é focado e coeso.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q24">
+  <div class="qa-num">25</div>
+  <div class="qa-body">
+    <div class="qa-q important">O Acoplamento está associado a (mede) qual propriedade do sistema?</div>
+    <div class="qa-a">
+      <p>Mede o <strong>grau de dependência entre módulos diferentes</strong>. Alto acoplamento significa que mudança em um módulo exige mudanças em outros — o sistema fica frágil. Baixo acoplamento = módulos independentes, fáceis de trocar.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q24b">
+  <div class="qa-num">26</div>
+  <div class="qa-body">
+    <div class="qa-q">Em qual medida a Coesão e o Acoplamento devem aparecer no código?</div>
+    <div class="qa-a">
+      <p><strong>Alta coesão</strong> e <strong>baixo acoplamento</strong>. Esses dois objetivos andam juntos e são a meta de qualquer design modular de qualidade.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q25">
+  <div class="qa-num">27</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, o que são e para que servem Namespaces?</div>
+    <div class="qa-a">
+      <p>Namespaces são <strong>contêineres lógicos de nomes</strong>. Servem para evitar <em>conflitos de nomes</em> quando diferentes partes do código (ou bibliotecas externas) definem identificadores iguais. Permitem organizar o código em grupos lógicos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q26">
+  <div class="qa-num">28</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, como podemos definir/utilizar um Namespace?</div>
+    <div class="qa-a">
+<pre><span class="kw">namespace</span> Matematica {
+    <span class="ty">double</span> pi = 3.14159;
+    <span class="ty">double</span> area(<span class="ty">double</span> r) { <span class="kw">return</span> pi * r * r; }
+}
+
+<span class="cm">// Uso qualificado:</span>
+Matematica::area(5.0);
+
+<span class="cm">// Uso com "using" (traz todo o namespace para o escopo):</span>
+<span class="kw">using namespace</span> Matematica;
+area(5.0); <span class="cm">// agora funciona sem prefixo</span>
+
+<span class="cm">// Uso com "using" seletivo (preferível):</span>
+<span class="kw">using</span> Matematica::pi;</pre>
+      <div class="note"><code>using namespace std;</code> é conveniente mas importa tudo do namespace <code>std</code> — pode causar conflitos em projetos grandes. Evite em headers.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q26b">
+  <div class="qa-num">29</div>
+  <div class="qa-body">
+    <div class="qa-q">De maneira geral, como é o processo (etapas) de compilação de um programa em C++?</div>
+    <div class="qa-a">
+      <div class="diag">1. PRÉ-PROCESSAMENTO  → resolve #include, #define, #ifdef → .i
+2. COMPILAÇÃO         → verifica tipos, sintaxe, gera assembly → .s
+3. MONTAGEM (Assembly)→ assembly vira código de máquina → .o
+4. LIGAÇÃO (Linking)  → junta .o + bibliotecas → executável</div>
+      <p>Com <code>g++ -o prog main.cpp</code>, todas as etapas são executadas automaticamente.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q27">
+  <div class="qa-num">30</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é e para que serve um arquivo Makefile? Quais as vantagens?</div>
+    <div class="qa-a">
+      <p>Um Makefile descreve <strong>regras de como compilar</strong> o projeto. O comando <code>make</code> lê essas regras e recompila apenas os arquivos que foram modificados desde a última compilação. Vantagens: automação do build, eficiência (não recompila o que não mudou), reprodutibilidade e padronização da compilação em equipe.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q28">
+  <div class="qa-num">31</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais os principais elementos de um arquivo Makefile?</div>
+    <div class="qa-a">
+<pre><span class="cm"># Variáveis</span>
+CC = g++
+FLAGS = -Wall -g
+
+<span class="cm"># Regra: alvo : dependências</span>
+<span class="cm">#         [TAB] comando</span>
+programa: main.o util.o
+	$(CC) $(FLAGS) -o programa main.o util.o
+
+main.o: main.cpp util.h
+	$(CC) $(FLAGS) -c main.cpp
+
+<span class="cm"># Phony target (não é arquivo, é ação)</span>
+.PHONY: clean
+clean:
+	rm -f *.o programa</pre>
+      <p>Elementos: <strong>variáveis</strong>, <strong>alvos (targets)</strong>, <strong>dependências</strong>, <strong>receitas/comandos</strong> (com TAB obrigatório) e <strong>phony targets</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q29">
+  <div class="qa-num">32</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais os benefícios das etapas de Análise/Modelagem/Design?</div>
+    <div class="qa-a">
+      <ul>
+        <li>Entender o problema antes de codificar (menos retrabalho)</li>
+        <li>Identificar requisitos e inconsistências cedo (custo menor de correção)</li>
+        <li>Definir arquitetura e responsabilidades com clareza</li>
+        <li>Facilitar comunicação entre membros da equipe</li>
+        <li>Produto final mais próximo do que o cliente precisava</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q30">
+  <div class="qa-num">33</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é uma História de Usuário? Para que serve? Como escrever?</div>
+    <div class="qa-a">
+      <p>É uma descrição curta de uma funcionalidade do ponto de vista do <strong>usuário final</strong>. Serve para capturar requisitos de forma centrada no valor entregue. Formato:</p>
+      <div class="diag">Como [tipo de usuário],
+eu quero [funcionalidade],
+para que [benefício / razão].</div>
+      <p>Exemplo: <em>"Como comprador, eu quero filtrar por preço, para que encontre produtos dentro do meu orçamento."</em></p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q31">
+  <div class="qa-num">34</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é um Cartão CRC? Para que serve? Como fazer?</div>
+    <div class="qa-a">
+      <p>CRC = <strong>Class, Responsibility, Collaborator</strong>. Um cartão por classe. Serve para modelar o design orientado a objetos antes de codificar, identificando responsabilidades e dependências.</p>
+      <div class="diag">┌────────────────────────────────┐
+│         Nome da Classe         │
+├──────────────────┬─────────────┤
+│ Responsabilidade │ Colaborador │
+├──────────────────┼─────────────┤
+│ calcularTotal    │ Produto     │
+│ adicionarItem    │ Cliente     │
+└──────────────────┴─────────────┘</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SEÇÃO 3 ══════════ -->
+<div class="sec-title s3">Seção 3 — Programação Orientada a Objetos</div>
+
+<div class="qa" id="q32">
+  <div class="qa-num">35</div>
+  <div class="qa-body">
+    <div class="qa-q">Cite algumas diferenças do Paradigma Estruturado/Procedural e do Paradigma Orientado a Objetos.</div>
+    <div class="qa-a">
+      <table>
+        <tr><th>Estruturado/Procedural</th><th>Orientado a Objetos</th></tr>
+        <tr><td>Dados e funções separados</td><td>Dados e funções encapsulados (objeto)</td></tr>
+        <tr><td>Fluxo sequencial de funções</td><td>Interação entre objetos</td></tr>
+        <tr><td>Reutilização via funções</td><td>Reutilização via herança e composição</td></tr>
+        <tr><td>Difícil de modelar domínios complexos</td><td>Modela entidades do mundo real</td></tr>
+        <tr><td>Ex: C puro, Pascal</td><td>Ex: C++, Java, Python, C#</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q33">
+  <div class="qa-num">36</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais são os princípios fundamentais da Orientação a Objetos? Explique cada um.</div>
+    <div class="qa-a">
+      <ul>
+        <li><strong>Encapsulamento</strong>: agrupa dados e operações numa unidade (classe) e oculta os detalhes internos. Quem usa não precisa saber como funciona por dentro.</li>
+        <li><strong>Herança</strong>: uma classe filha reutiliza e especializa os membros da classe mãe. Evita duplicação e cria hierarquias naturais.</li>
+        <li><strong>Polimorfismo</strong>: o mesmo método se comporta diferente conforme o objeto. Permite tratar objetos de tipos distintos de forma uniforme.</li>
+        <li><strong>Abstração</strong>: modelar apenas os aspectos relevantes de uma entidade para o domínio do problema, ignorando detalhes irrelevantes.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q34">
+  <div class="qa-num">37</div>
+  <div class="qa-body">
+    <div class="qa-q important">Defina o que são Classes e Objetos. Mencione características e propriedades específicas de cada.</div>
+    <div class="qa-a">
+      <p><strong>Classe</strong>: modelo/molde que define a estrutura (atributos) e comportamento (métodos) de uma categoria de objetos. Existe no código-fonte. Uma classe pode gerar infinitos objetos.</p>
+      <p><strong>Objeto</strong>: instância concreta de uma classe, criada em runtime. Ocupa espaço na memória. Cada objeto tem seu próprio estado (valores dos atributos), mas compartilha os métodos da classe.</p>
+      <div class="note-b">Classe : Objeto = Planta baixa : Casa construída. A planta define tudo, a casa é a realização concreta.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q35">
+  <div class="qa-num">38</div>
+  <div class="qa-body">
+    <div class="qa-q">O que diz o Princípio da Responsabilidade Única (SRP)?</div>
+    <div class="qa-a">
+      <p>"Uma classe deve ter <strong>uma única razão para mudar</strong>." Isso significa que cada classe deve ser responsável por apenas um aspecto do sistema. Se uma classe muda por dois motivos diferentes, ela tem duas responsabilidades — separe-as.</p>
+      <div class="note">Classe que gera relatório, calcula impostos e salva no banco ao mesmo tempo viola o SRP. Separe em <code>Relatorio</code>, <code>CalculadoraImposto</code> e <code>RelatorioRepository</code>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q36">
+  <div class="qa-num">39</div>
+  <div class="qa-body">
+    <div class="qa-q important">Como podemos definir uma Classe em C++? Como podemos instanciar um Objeto?</div>
+    <div class="qa-a">
+<pre><span class="cm">// Definição da classe</span>
+<span class="kw">class</span> <span class="ty">Ponto</span> {
+<span class="kw">public</span>:
+    <span class="ty">double</span> x, y;
+    <span class="ty">Ponto</span>(<span class="ty">double</span> x, <span class="ty">double</span> y) : x(x), y(y) {}
+    <span class="ty">double</span> distancia() { <span class="kw">return</span> x*x + y*y; }
+};
+
+<span class="cm">// Instanciando objetos</span>
+<span class="ty">Ponto</span> p1(3.0, 4.0);          <span class="cm">// na Stack</span>
+<span class="ty">Ponto</span>* p2 = <span class="kw">new</span> <span class="ty">Ponto</span>(1, 2); <span class="cm">// no Heap</span>
+<span class="kw">delete</span> p2;</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q37">
+  <div class="qa-num">40</div>
+  <div class="qa-body">
+    <div class="qa-q">O que são Membros de Classe e Membros de Instância? Quais suas aplicações?</div>
+    <div class="qa-a">
+      <p><strong>Membros de instância</strong>: cada objeto tem sua própria cópia. São os atributos normais — representam o estado individual do objeto.</p>
+      <p><strong>Membros de classe</strong> (<code>static</code>): <em>compartilhados</em> entre todos os objetos da classe. Existem independentemente de instâncias. Aplicações: contadores de objetos criados, constantes, fábricas.</p>
+<pre><span class="kw">class</span> <span class="ty">Carro</span> {
+<span class="kw">public</span>:
+    <span class="ty">string</span> placa;          <span class="cm">// instância: cada carro tem a sua</span>
+    <span class="kw">static</span> <span class="ty">int</span> total;      <span class="cm">// classe: conta todos os carros</span>
+    <span class="ty">Carro</span>() { total++; }
+};
+<span class="ty">int</span> Carro::total = 0;  <span class="cm">// definição fora da classe</span></pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q38">
+  <div class="qa-num">41</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é Sobrecarga de método? Qual a sua aplicabilidade?</div>
+    <div class="qa-a">
+      <p>Definir <strong>múltiplos métodos com o mesmo nome</strong> mas com assinaturas (parâmetros) diferentes. O compilador escolhe qual versão chamar com base nos argumentos.</p>
+<pre><span class="ty">int</span>    somar(<span class="ty">int</span> a, <span class="ty">int</span> b)       { <span class="kw">return</span> a + b; }
+<span class="ty">double</span> somar(<span class="ty">double</span> a, <span class="ty">double</span> b) { <span class="kw">return</span> a + b; }
+<span class="ty">string</span> somar(<span class="ty">string</span> a, <span class="ty">string</span> b) { <span class="kw">return</span> a + b; }</pre>
+      <p>Aplicabilidade: construtores alternativos, operações com tipos diferentes, interface mais natural e expressiva.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q39">
+  <div class="qa-num">42</div>
+  <div class="qa-body">
+    <div class="qa-q important">O que são métodos Construtores e Destrutores? Quando devem/podem ser utilizados?</div>
+    <div class="qa-a">
+      <p><strong>Construtor</strong>: método especial chamado automaticamente ao criar o objeto. Mesmo nome da classe, sem tipo de retorno. Inicializa o estado do objeto. Use sempre que precisar garantir um estado inicial válido.</p>
+      <p><strong>Destrutor</strong>: chamado automaticamente ao destruir o objeto (fim do escopo ou <code>delete</code>). Prefixo <code>~</code>. Use para liberar recursos (memória heap, arquivos, conexões) que o objeto alocou.</p>
+<pre><span class="kw">class</span> <span class="ty">Arquivo</span> {
+    FILE* f;
+<span class="kw">public</span>:
+    <span class="ty">Arquivo</span>(<span class="kw">const</span> <span class="ty">char</span>* nome) { f = fopen(nome, <span class="str">"r"</span>); } <span class="cm">// abre</span>
+   ~<span class="ty">Arquivo</span>()               { <span class="kw">if</span>(f) fclose(f); }          <span class="cm">// fecha</span>
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q40">
+  <div class="qa-num">43</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, o que é e como utilizar a delegação de construtores?</div>
+    <div class="qa-a">
+      <p>Um construtor chama outro construtor da mesma classe, evitando duplicação de código de inicialização.</p>
+<pre><span class="kw">class</span> <span class="ty">Retangulo</span> {
+<span class="kw">public</span>:
+    <span class="ty">double</span> largura, altura;
+    <span class="ty">Retangulo</span>(<span class="ty">double</span> l, <span class="ty">double</span> a) : largura(l), altura(a) {}
+    <span class="ty">Retangulo</span>() : <span class="ty">Retangulo</span>(1.0, 1.0) {} <span class="cm">// delega ao de cima</span>
+    <span class="ty">Retangulo</span>(<span class="ty">double</span> lado) : <span class="ty">Retangulo</span>(lado, lado) {} <span class="cm">// quadrado</span>
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q41">
+  <div class="qa-num">44</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, qual a utilidade da lista de inicialização de membros?</div>
+    <div class="qa-a">
+      <p>Inicializa membros <strong>antes</strong> do corpo do construtor executar. É obrigatória para: membros <code>const</code>, membros do tipo referência (<code>&amp;</code>), e membros sem construtor padrão. É também mais eficiente para objetos, pois evita inicialização dupla.</p>
+<pre><span class="kw">class</span> <span class="ty">Ponto</span> {
+    <span class="kw">const</span> <span class="ty">int</span> id;
+    <span class="ty">double</span> x, y;
+<span class="kw">public</span>:
+    <span class="cm">// lista de inicialização: id(i), x(px), y(py)</span>
+    <span class="ty">Ponto</span>(<span class="ty">int</span> i, <span class="ty">double</span> px, <span class="ty">double</span> py) : id(i), x(px), y(py) {}
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q42">
+  <div class="qa-num">45</div>
+  <div class="qa-body">
+    <div class="qa-q important">O que são os modificadores de acesso? Quais existem e como devem ser usados?</div>
+    <div class="qa-a">
+      <p>Controlam quem pode acessar membros da classe:</p>
+      <ul>
+        <li><code>public</code>: acessível por qualquer código. Use para a interface pública da classe.</li>
+        <li><code>private</code>: acessível apenas dentro da própria classe. Use para dados internos e métodos auxiliares. Padrão em <code>class</code>.</li>
+        <li><code>protected</code>: acessível dentro da classe e em suas subclasses. Use para membros que subclasses precisam acessar.</li>
+      </ul>
+      <div class="note-g">Regra geral: comece tudo como <code>private</code>. Só torne <code>public</code> o que realmente precisa ser acessado de fora. Use <code>protected</code> com critério para herança.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q43">
+  <div class="qa-num">46</div>
+  <div class="qa-body">
+    <div class="qa-q">Para que servem geralmente os métodos auxiliares Getters/Setters?</div>
+    <div class="qa-a">
+      <p>Fornecem acesso <strong>controlado</strong> a atributos privados. O <em>getter</em> lê o valor; o <em>setter</em> altera — podendo validar antes de aceitar. Permitem mudar a representação interna sem afetar quem usa a classe.</p>
+<pre><span class="kw">class</span> <span class="ty">Pessoa</span> {
+    <span class="ty">int</span> idade;
+<span class="kw">public</span>:
+    <span class="ty">int</span>  getIdade()       { <span class="kw">return</span> idade; }
+    <span class="kw">void</span> setIdade(<span class="ty">int</span> i) { <span class="kw">if</span>(i >= 0 &amp;&amp; i &lt; 150) idade = i; }
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q44">
+  <div class="qa-num">47</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais os benefícios de se utilizar Herança? Quais os possíveis problemas?</div>
+    <div class="qa-a">
+      <p><strong>Benefícios</strong>: reutilização de código (herda implementação da superclasse), hierarquia natural (modela relações "é um"), base para polimorfismo.</p>
+      <p><strong>Problemas</strong>: acoplamento forte entre classes (mudança na base quebra subclasses), pode violar LSP se mal usada, herança múltipla pode gerar ambiguidades (problema do diamante), hierarquias profundas ficam difíceis de entender.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q45">
+  <div class="qa-num">48</div>
+  <div class="qa-body">
+    <div class="qa-q">O que significa dizer que uma Subclasse especializa a Superclasse? Como isso pode ser feito?</div>
+    <div class="qa-a">
+      <p>A subclasse <strong>adiciona comportamento específico</strong> ou <strong>modifica comportamento herdado</strong> para atender a um caso mais particular. Pode ser feito por: adicionar novos atributos/métodos, sobrescrever (<code>override</code>) métodos virtuais da superclasse.</p>
+<pre><span class="kw">class</span> <span class="ty">Funcionario</span> {
+<span class="kw">public</span>:
+    <span class="ty">double</span> salario;
+    <span class="kw">virtual</span> <span class="ty">double</span> calcularBonus() { <span class="kw">return</span> salario * 0.1; }
+};
+
+<span class="kw">class</span> <span class="ty">Gerente</span> : <span class="kw">public</span> <span class="ty">Funcionario</span> {
+    <span class="ty">int</span> numSubordinados;
+<span class="kw">public</span>:
+    <span class="ty">double</span> calcularBonus() <span class="kw">override</span> {  <span class="cm">// especializa</span>
+        <span class="kw">return</span> salario * 0.2 + numSubordinados * 100;
+    }
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q46">
+  <div class="qa-num">49</div>
+  <div class="qa-body">
+    <div class="qa-q">O que diz o Princípio da Substituição de Liskov (LSP)?</div>
+    <div class="qa-a">
+      <p>"Se S é subtipo de T, então objetos do tipo T podem ser <strong>substituídos por objetos do tipo S sem quebrar o programa</strong>." Em termos práticos: uma subclasse deve ser usável em todo lugar onde a superclasse é usada, sem surpresas ou quebras de comportamento.</p>
+      <div class="note">Violação clássica: <code>Quadrado extends Retangulo</code> com setters independentes de largura e altura quebra a invariante de que mudar um lado do retângulo não afeta o outro.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q47">
+  <div class="qa-num">50</div>
+  <div class="qa-body">
+    <div class="qa-q important">Em C++, como podemos definir uma relação de Herança entre duas classes?</div>
+    <div class="qa-a">
+<pre><span class="kw">class</span> <span class="ty">Animal</span> {               <span class="cm">// superclasse (base)</span>
+<span class="kw">public</span>:
+    <span class="ty">string</span> nome;
+    <span class="kw">virtual</span> <span class="kw">void</span> falar() {}
+};
+
+<span class="kw">class</span> <span class="ty">Cachorro</span> : <span class="kw">public</span> <span class="ty">Animal</span> {  <span class="cm">// subclasse (derivada)</span>
+<span class="kw">public</span>:
+    <span class="kw">void</span> falar() <span class="kw">override</span> { cout &lt;&lt; <span class="str">"Au!"</span>; }
+};</pre>
+      <p>O especificador <code>public</code> na herança mantém a visibilidade dos membros. Com <code>private</code> ou <code>protected</code>, a visibilidade é restringida.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q47b">
+  <div class="qa-num">51</div>
+  <div class="qa-body">
+    <div class="qa-q">Qual a ordem de Construção/Destruição de um objeto derivado em relação aos seus supertipos?</div>
+    <div class="qa-a">
+      <div class="diag">Construção:  Base → Intermediária → Derivada  (do mais geral ao mais específico)
+Destruição:  Derivada → Intermediária → Base    (ordem inversa)</div>
+      <p>Isso garante que a base está completamente inicializada antes da subclasse tentar usá-la, e que a subclasse libera seus recursos antes da base ser destruída.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q47c">
+  <div class="qa-num">52</div>
+  <div class="qa-body">
+    <div class="qa-q">Qual a diferença entre Herança simples e Herança múltipla? O que é Herança multi-nível?</div>
+    <div class="qa-a">
+      <p><strong>Herança simples</strong>: uma classe herda de apenas uma superclasse. Ex: <code>Cachorro : Animal</code>.</p>
+      <p><strong>Herança múltipla</strong>: uma classe herda de <em>duas ou mais</em> superclasses. Ex: <code>Pato : Voador, Aquatico</code>. C++ suporta, mas exige cuidado.</p>
+      <p><strong>Herança multi-nível</strong>: cadeia de herança com mais de dois níveis. Ex: <code>Animal → Mamifero → Cachorro → Labrador</code>. Cada nível herda de todos os anteriores.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q48">
+  <div class="qa-num">53</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é Sobrescrita de método? Qual a sua aplicabilidade?</div>
+    <div class="qa-a">
+      <p>Uma subclasse redefine um método <em>com a mesma assinatura</em> da superclasse, substituindo o comportamento herdado. É a base do polimorfismo dinâmico. Aplicabilidade: personalizar comportamentos genéricos para casos específicos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q49">
+  <div class="qa-num">54</div>
+  <div class="qa-body">
+    <div class="qa-q important">Em C++, o que é um método virtual?</div>
+    <div class="qa-a">
+      <p>Um método declarado com a palavra-chave <code>virtual</code> na superclasse. Isso instrui o compilador a usar <strong>despacho dinâmico</strong> (late binding): a versão do método chamada é decidida em <em>runtime</em> com base no tipo real do objeto, não no tipo do ponteiro/referência.</p>
+<pre><span class="ty">Animal</span>* a = <span class="kw">new</span> <span class="ty">Cachorro</span>();
+a-&gt;falar(); <span class="cm">// sem virtual → chama Animal::falar()</span>
+            <span class="cm">// com virtual  → chama Cachorro::falar() ← correto!</span></pre>
+      <div class="note-g">Sempre declare o destrutor como <code>virtual</code> em classes base polimórficas. Senão o destrutor da subclasse pode não ser chamado.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q50">
+  <div class="qa-num">55</div>
+  <div class="qa-body">
+    <div class="qa-q important">O que é uma Classe Abstrata? Quais suas principais características?</div>
+    <div class="qa-a">
+      <p>Uma classe que possui ao menos um <strong>método virtual puro</strong> (<code>= 0</code>). Características: não pode ser instanciada diretamente, define uma interface parcial (pode ter implementações concretas também), força subclasses a implementar os métodos puros.</p>
+<pre><span class="kw">class</span> <span class="ty">Forma</span> {          <span class="cm">// classe abstrata</span>
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="ty">double</span> area() = 0;   <span class="cm">// método virtual puro</span>
+    <span class="kw">virtual</span> <span class="ty">double</span> perimetro() = 0;
+    <span class="kw">void</span> imprimir() { cout &lt;&lt; area(); } <span class="cm">// pode ter impl. concreta</span>
+};
+<span class="cm">// Forma f; ← ERRO! Não pode instanciar.</span></pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q51">
+  <div class="qa-num">56</div>
+  <div class="qa-body">
+    <div class="qa-q important">O que é uma Interface? Quais suas principais características?</div>
+    <div class="qa-a">
+      <p>Em C++, uma <strong>interface</strong> é uma classe abstrata onde <em>todos</em> os métodos são virtuais puros e não há dados de instância — apenas um contrato de comportamento. Características: nenhuma implementação, define o "o quê" sem o "como", permite herança múltipla segura.</p>
+<pre><span class="kw">class</span> <span class="ty">IImprimivel</span> {    <span class="cm">// convenção: prefixo "I"</span>
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> imprimir() = 0;
+    <span class="kw">virtual</span> ~<span class="ty">IImprimivel</span>() = 0;
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q52">
+  <div class="qa-num">57</div>
+  <div class="qa-body">
+    <div class="qa-q">Quando utilizar uma Classe Abstrata ou uma Interface?</div>
+    <div class="qa-a">
+      <p>Use <strong>Classe Abstrata</strong> quando há código ou estado comum a compartilhar entre subclasses (parcialmente implementada). Use <strong>Interface</strong> quando quer definir apenas um contrato sem impor nenhuma implementação — especialmente útil para herança múltipla de comportamentos.</p>
+      <div class="note-b">Regra prática: se você vai copiar código entre subclasses → classe abstrata. Se só quer garantir que certas subclasses "sabem fazer X" → interface.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q53">
+  <div class="qa-num">58</div>
+  <div class="qa-body">
+    <div class="qa-q">O que diz o Princípio da Abertura e Fechamento (OCP)?</div>
+    <div class="qa-a">
+      <p>"Entidades de software devem estar <strong>abertas para extensão</strong> e <strong>fechadas para modificação</strong>." Ou seja: adicione funcionalidades novas criando novas classes (estendendo), não alterando o código existente que já funciona. Herança e interfaces são os mecanismos típicos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q54">
+  <div class="qa-num">59</div>
+  <div class="qa-body">
+    <div class="qa-q">O que diz o Princípio da Inversão de Dependência (DIP)?</div>
+    <div class="qa-a">
+      <p>"Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de <strong>abstrações</strong>. Abstrações não devem depender de detalhes — detalhes devem depender de abstrações."</p>
+      <div class="note">Em vez de <code>Pedido</code> depender diretamente de <code>MySQL</code>, faça-o depender de uma interface <code>IBancoDados</code>. Assim você pode trocar <code>MySQL</code> por <code>Postgres</code> sem mudar <code>Pedido</code>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q54b">
+  <div class="qa-num">60</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, como podemos definir uma Classe Abstrata? E uma Interface?</div>
+    <div class="qa-a">
+<pre><span class="cm">// Classe Abstrata (tem ao menos 1 virtual puro)</span>
+<span class="kw">class</span> <span class="ty">Veiculo</span> {
+<span class="kw">public</span>:
+    <span class="ty">string</span> marca;                    <span class="cm">// atributo concreto</span>
+    <span class="kw">virtual</span> <span class="kw">void</span> mover()  = 0;       <span class="cm">// virtual puro</span>
+    <span class="kw">virtual</span> <span class="kw">void</span> parar()  = 0;
+    <span class="kw">void</span> identificar() { cout &lt;&lt; marca; } <span class="cm">// concreto</span>
+    <span class="kw">virtual</span> ~<span class="ty">Veiculo</span>() {}
+};
+
+<span class="cm">// Interface (tudo virtual puro, sem estado)</span>
+<span class="kw">class</span> <span class="ty">IConectavel</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> conectar()    = 0;
+    <span class="kw">virtual</span> <span class="kw">void</span> desconectar() = 0;
+    <span class="kw">virtual</span> ~<span class="ty">IConectavel</span>() = 0;
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q55">
+  <div class="qa-num">61</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é Composição? Como se compara com Herança?</div>
+    <div class="qa-a">
+      <p>Composição é quando uma classe <strong>contém</strong> objetos de outra como membros (relação "tem um"). Herança é "é um". Composição favorece fraco acoplamento e é mais flexível — você pode trocar a implementação interna sem afetar quem usa a classe exterior.</p>
+<pre><span class="kw">class</span> <span class="ty">Motor</span> { <span class="kw">public</span>: <span class="kw">void</span> ligar() {} };
+
+<span class="kw">class</span> <span class="ty">Carro</span> {
+    <span class="ty">Motor</span> motor;    <span class="cm">// COMPOSIÇÃO — Carro TEM Motor</span>
+<span class="kw">public</span>:
+    <span class="kw">void</span> ligar() { motor.ligar(); }
+};</pre>
+      <div class="note-g">Prefira composição à herança sempre que a relação for "tem um" em vez de "é um". Herança inadequada cria acoplamento desnecessário.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q55b">
+  <div class="qa-num">62</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, como podemos definir uma relação de Composição entre duas classes?</div>
+    <div class="qa-a">
+      <p>Declarando um objeto de outra classe como membro. Pode ser por valor (o objeto existe junto com o dono) ou por ponteiro (gestão de ciclo de vida separada).</p>
+<pre><span class="kw">class</span> <span class="ty">Endereco</span> { <span class="kw">public</span>: <span class="ty">string</span> rua, cidade; };
+
+<span class="kw">class</span> <span class="ty">Pessoa</span> {
+    <span class="ty">Endereco</span> endereco;  <span class="cm">// composição por valor</span>
+    <span class="kw">string</span> nome;
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q56">
+  <div class="qa-num">63</div>
+  <div class="qa-body">
+    <div class="qa-q">Em C++, como podemos implementar a herança múltipla?</div>
+    <div class="qa-a">
+<pre><span class="kw">class</span> <span class="ty">Voador</span>   { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> voar()   = 0; };
+<span class="kw">class</span> <span class="ty">Nadador</span>  { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> nadar()  = 0; };
+
+<span class="kw">class</span> <span class="ty">Pato</span> : <span class="kw">public</span> <span class="ty">Voador</span>, <span class="kw">public</span> <span class="ty">Nadador</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> voar()  <span class="kw">override</span> { cout &lt;&lt; <span class="str">"Pato voa"</span>; }
+    <span class="kw">void</span> nadar() <span class="kw">override</span> { cout &lt;&lt; <span class="str">"Pato nada"</span>; }
+};</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q57">
+  <div class="qa-num">64</div>
+  <div class="qa-body">
+    <div class="qa-q important">Do que se trata o "Problema do Diamante" na herança múltipla e o que pode ser feito para tratá-lo?</div>
+    <div class="qa-a">
+      <p>Ocorre quando duas classes (B e C) herdam de uma mesma base (A), e uma quarta classe (D) herda de B e C — resultando em <strong>duas cópias de A dentro de D</strong>, causando ambiguidade.</p>
+      <div class="diag">    A
+   / \
+  B   C
+   \ /
+    D  ← tem A duas vezes? → ambiguidade!</div>
+      <p><strong>Solução</strong>: usar <strong>herança virtual</strong> em B e C. Isso garante que apenas uma cópia de A exista em D.</p>
+<pre><span class="kw">class</span> <span class="ty">A</span> { <span class="kw">public</span>: <span class="ty">int</span> x; };
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">virtual public</span> <span class="ty">A</span> {};  <span class="cm">// ← virtual</span>
+<span class="kw">class</span> <span class="ty">C</span> : <span class="kw">virtual public</span> <span class="ty">A</span> {};  <span class="cm">// ← virtual</span>
+<span class="kw">class</span> <span class="ty">D</span> : <span class="kw">public</span> <span class="ty">B</span>, <span class="kw">public</span> <span class="ty">C</span> {}; <span class="cm">// D tem apenas 1 cópia de A</span></pre>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SEÇÃO 4 ══════════ -->
+<div class="sec-title s4">Seção 4 — Corretude</div>
+
+<div class="qa important-row" id="q58">
+  <div class="qa-num">65</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais tipos de erros existem?</div>
+    <div class="qa-a">
+      <ul>
+        <li><strong>Erro de sintaxe</strong>: violação das regras gramaticais da linguagem</li>
+        <li><strong>Erro semântico</strong>: código sintaticamente correto mas com significado inválido (ex: tipo errado)</li>
+        <li><strong>Erro de ligação (linking)</strong>: símbolo referenciado mas não definido</li>
+        <li><strong>Erro em runtime</strong>: ocorre durante a execução (ex: divisão por zero, segfault)</li>
+        <li><strong>Erro de lógica</strong>: programa compila e roda, mas produz resultado incorreto</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q59">
+  <div class="qa-num">66</div>
+  <div class="qa-body">
+    <div class="qa-q">Em quais momentos do desenvolvimento cada um deles pode ser detectado?</div>
+    <div class="qa-a">
+      <table>
+        <tr><th>Tipo de erro</th><th>Quando detectado</th></tr>
+        <tr><td>Sintaxe</td><td>Compilação (imediato)</td></tr>
+        <tr><td>Semântico</td><td>Compilação (algumas vezes em análise estática)</td></tr>
+        <tr><td>Ligação</td><td>Etapa de linking (após compilar todos os .o)</td></tr>
+        <tr><td>Runtime</td><td>Execução do programa</td></tr>
+        <tr><td>Lógica</td><td>Testes, revisão, uso real — o mais difícil de encontrar</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q60">
+  <div class="qa-num">67</div>
+  <div class="qa-body">
+    <div class="qa-q">O que é Depuração? Quando deve ser realizada?</div>
+    <div class="qa-a">
+      <p>Depuração (<em>debugging</em>) é o processo de <strong>identificar, localizar e corrigir erros</strong> em um programa. Deve ser realizada sempre que o programa apresenta comportamento incorreto — resultado errado, crash, comportamento imprevisível ou desempenho anormal.</p>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q61">
+  <div class="qa-num">68</div>
+  <div class="qa-body">
+    <div class="qa-q">De maneira geral, defina os passos básicos para depurar um programa.</div>
+    <div class="qa-a">
+      <ol>
+        <li><strong>Reproduzir o bug</strong>: encontre as condições exatas que o causam</li>
+        <li><strong>Isolar o problema</strong>: narrowing down — em qual parte do código ocorre?</li>
+        <li><strong>Entender a causa raiz</strong>: por que acontece, não apenas o que acontece</li>
+        <li><strong>Corrigir</strong>: fazer a mudança mínima necessária</li>
+        <li><strong>Verificar</strong>: confirmar que o bug sumiu e nenhum outro foi introduzido</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="qa" id="q61b">
+  <div class="qa-num">69</div>
+  <div class="qa-body">
+    <div class="qa-q">Quais os benefícios de se utilizar um depurador nessa tarefa?</div>
+    <div class="qa-a">
+      <ul>
+        <li>Inspecionar o valor de qualquer variável em tempo real, sem adicionar <code>cout</code>s ao código</li>
+        <li>Executar linha por linha (<em>step</em>) para ver exatamente o fluxo</li>
+        <li>Definir <em>breakpoints</em> para pausar na linha exata de interesse</li>
+        <li>Ver a <em>call stack</em> (pilha de chamadas) ao momento do crash</li>
+        <li>Modificar variáveis em runtime para testar hipóteses</li>
+        <li>Não precisa recompilar para inspecionar</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q62">
+  <div class="qa-num">70</div>
+  <div class="qa-body">
+    <div class="qa-q important">Quais os principais comandos de um depurador, por exemplo, o GDB?</div>
+    <div class="qa-a">
+      <p>Compilar com <code>g++ -g -o prog main.cpp</code> e iniciar com <code>gdb ./prog</code>.</p>
+      <table>
+        <tr><th>Comando</th><th>Função</th></tr>
+        <tr><td><code>run</code> / <code>r</code></td><td>Executa o programa</td></tr>
+        <tr><td><code>break &lt;local&gt;</code> / <code>b</code></td><td>Define breakpoint (linha ou função)</td></tr>
+        <tr><td><code>next</code> / <code>n</code></td><td>Próxima linha sem entrar em funções</td></tr>
+        <tr><td><code>step</code> / <code>s</code></td><td>Próxima linha entrando em funções</td></tr>
+        <tr><td><code>continue</code> / <code>c</code></td><td>Continua até próximo breakpoint</td></tr>
+        <tr><td><code>print &lt;var&gt;</code> / <code>p</code></td><td>Imprime valor de expressão/variável</td></tr>
+        <tr><td><code>backtrace</code> / <code>bt</code></td><td>Exibe pilha de chamadas</td></tr>
+        <tr><td><code>list</code></td><td>Mostra código ao redor da posição atual</td></tr>
+        <tr><td><code>info locals</code></td><td>Lista todas as variáveis locais</td></tr>
+        <tr><td><code>quit</code> / <code>q</code></td><td>Sai do GDB</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="qa important-row" id="q63">
+  <div class="qa-num">71</div>
+  <div class="qa-body">
+    <div class="qa-q important">Para que serve a ferramenta Valgrind?</div>
+    <div class="qa-a">
+      <p>Valgrind é um framework de análise dinâmica. Seu uso mais comum é o <strong>Memcheck</strong>, que detecta erros de memória em runtime:</p>
+      <ul>
+        <li><strong>Memory leaks</strong>: memória alocada e nunca liberada</li>
+        <li><strong>Use after free</strong>: acessar memória após <code>delete</code></li>
+        <li><strong>Double free</strong>: chamar <code>delete</code> duas vezes no mesmo ponteiro</li>
+        <li><strong>Buffer overflow</strong>: ler/escrever além dos limites alocados</li>
+        <li><strong>Uso de memória não inicializada</strong></li>
+      </ul>
+<pre><span class="cm"># Uso básico:</span>
+valgrind --leak-check=full --track-origins=yes ./prog</pre>
+      <div class="note-g">O Valgrind executa o programa mais lento (10-50x), mas vale o custo para garantir que não há vazamentos ou corrupção de memória.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  PDS2 · UFMG · Revisão Prova 1 &nbsp;·&nbsp; 71 perguntas respondidas &nbsp;·&nbsp; Boa prova! 🚀
+</footer>
+
+</main>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('progress');
+  const h = document.documentElement;
+  const scrollTop = h.scrollTop || document.body.scrollTop;
+  const scrollH = h.scrollHeight - h.clientHeight;
+  const pct = scrollTop / scrollH;
+  el.style.transform = `scaleX(${pct})`;
+});
+</script>
+</body>
+</html>
